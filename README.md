@@ -88,13 +88,3 @@ Hosting: AWS / Vercel
 - Requirements: `/docs/requirements.md`
 - System Design: `/docs/design.md`
 
----
-
-##  Team
-
-**The_laxy-coderxx**  
-Team Lead: Khan Hammad Raza
-Team Members: 
-1)Sayyed Mohammed Hussain 
-2)Shaikh Aleem Sadique
-3)Ansari Mohammed Arshan 
