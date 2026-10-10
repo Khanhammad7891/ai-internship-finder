@@ -518,5 +518,3 @@ Where:
 **Approval Required:** Team Lead, Technical Mentor
 
 ---
-
-*End of Requirements Document*
