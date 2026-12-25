@@ -110,6 +110,18 @@ docker run --rm -p 8000:8000 \
 
 Keep `/app/data` on a persistent volume or configure a managed relational database and install its SQLAlchemy driver. Use HTTPS at the ingress, restrict administrator credentials, back up the database, and rotate the session secret deliberately (rotation signs out existing sessions). This app intentionally has no scraping integration: import only sources you are authorized to use and re-check deadlines and application links.
 
+### Vercel + managed PostgreSQL
+
+The included `vercel.json` and `api/index.py` deploy FastAPI as a serverless application. Use Neon or another encrypted PostgreSQL provider:
+
+1. Create a dedicated database role for the application, with access only to this application's database and least-privilege table privileges.
+2. Add `DATABASE_URL` as a Vercel secret/environment variable. Use the provider's TLS URL (normally `postgresql+psycopg://...?...&sslmode=require`) and never expose it in frontend code or repository files.
+3. Set `APP_ENV=production`, `SESSION_SECRET` to at least 32 bytes of cryptographically random data, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` (16+ characters).
+4. Run `alembic upgrade head` against the production database before the first deployment. Do not rely on `create_all` for production schema changes.
+5. Deploy with `npx vercel --prod`.
+
+Database credentials provide direct database access only to authorized users; no database endpoint or table is exposed through the frontend/API. Restrict database console access with the provider, require MFA, rotate the database password, and avoid using a database owner role for the application. The app uses Argon2 password hashes, signed HTTP-only cookies, CSRF checks, role checks, strict session cookies in production, security headers, and input/rate limits. An in-process rate limiter is suitable only for a single instance; use Vercel/edge or a managed Redis limiter for large-scale deployments.
+
 ## Current boundaries
 
 - Resume extraction uses text extraction plus a curated skill dictionary and simple section heuristics; it does not reliably infer names, grades, certifications, regional-language content, or unsupported skills. Review every extracted field.

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 class Credentials(BaseModel):
     email: str = Field(min_length=5, max_length=320)
-    password: str = Field(min_length=10, max_length=128)
+    password: str = Field(min_length=12, max_length=128)
 
     @field_validator("email")
     @classmethod

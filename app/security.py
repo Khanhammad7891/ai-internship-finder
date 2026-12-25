@@ -1,10 +1,12 @@
 import hashlib
 import hmac
 import os
-import secrets
 import time
 from collections import defaultdict, deque
 from threading import Lock
+
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 
 from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -13,12 +15,25 @@ from app.database import get_db
 
 
 def hash_password(password: str) -> str:
-    salt = secrets.token_bytes(16)
-    derived = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**14, r=8, p=1)
-    return f"scrypt$16384$8$1${salt.hex()}${derived.hex()}"
+    return PasswordHasher(
+        time_cost=3,
+        memory_cost=65536,
+        parallelism=2,
+        hash_len=32,
+        salt_len=16,
+    ).hash(password)
 
 
 def verify_password(password: str, encoded: str) -> bool:
+    if encoded.startswith("$argon2"):
+        try:
+            return PasswordHasher().verify(encoded, password)
+        except (VerifyMismatchError, ValueError):
+            return False
+    return verify_scrypt_password(password, encoded)
+
+
+def verify_scrypt_password(password: str, encoded: str) -> bool:
     try:
         algorithm, n, r, p, salt_hex, expected_hex = encoded.split("$")
         if algorithm != "scrypt":
