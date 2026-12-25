@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f4ee">
+    <meta name="description" content="Find internships that fit what you can do today, and see exactly how to grow toward what comes next.">
+    <title>Pathway — AI Internship Finder</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" data-nav="home" aria-label="Pathway home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>pathway<span class="brand-period">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#discover" data-nav="discover">Discover</a>
+        <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+        <a href="#dashboard" data-nav="dashboard" class="signed-nav" hidden>My space</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-button" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.4 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+        </button>
+        <button class="button button-quiet" id="login-button">Log in</button>
+        <button class="button button-dark" id="signup-button">Get started <span aria-hidden="true">↗</span></button>
+        <button class="icon-button menu-button" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero page-section" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> Built for the next step, not the perfect resume</div>
+          <h1>Your first yes<br>starts <em>somewhere.</em></h1>
+          <p class="hero-intro">Find opportunities that fit the skills you already have. See what’s missing. Build a plan for what’s next.</p>
+          <form class="hero-search search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4.5 4.5"/></svg>
+            <label class="sr-only" for="hero-query">Search role, company, or skill</label>
+            <input id="hero-query" name="q" placeholder="Role, company, or skill" autocomplete="off">
+            <button class="button button-accent" type="submit">Find your fit <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="hero-meta">
+            <span>Designed around your skills</span><span class="meta-separator">·</span>
+            <span>India-first opportunities</span><span class="meta-separator">·</span>
+            <span>No made-up listings</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a path connecting your skills to a new opportunity">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="path-label label-one"><span class="label-icon">01</span><span>What you know<small>Skills &amp; projects</small></span></div>
+          <div class="path-label label-two"><span class="label-icon label-icon-lime">02</span><span>Where you fit<small>Transparent matching</small></span></div>
+          <div class="path-label label-three"><span class="label-icon label-icon-lilac">03</span><span>What’s next<small>Your growth plan</small></span></div>
+          <svg class="route-line" viewBox="0 0 530 390" fill="none" aria-hidden="true">
+            <path d="M44 293C111 293 96 125 195 125S269 275 347 247 399 82 486 82" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7"/>
+            <circle cx="44" cy="293" r="8" fill="#C5E879"/><circle cx="195" cy="125" r="8" fill="#C5E879"/>
+            <circle cx="347" cy="247" r="8" fill="#9D8EF6"/><circle cx="486" cy="82" r="11" fill="#C5E879"/>
+            <circle cx="486" cy="82" r="19" stroke="#C5E879" stroke-opacity=".3"/>
+          </svg>
+          <div class="orbit-chip chip-python">Python</div><div class="orbit-chip chip-design">UI / UX</div>
+          <div class="orbit-chip chip-project">2 projects</div>
+          <div class="visual-note"><span class="note-star">✳</span><span>Progress<br>over pedigree.</span></div>
+          <div class="visual-index">01 <span>/</span> 03</div>
+        </div>
+        <div class="hero-foot"><span>SCROLL TO FIND YOUR DIRECTION</span><span class="scroll-mark">↓</span></div>
+      </section>
+
+      <section class="proof-strip" aria-label="Platform statistics">
+        <div><strong id="stat-opportunities">—</strong><span>verified opportunities</span></div>
+        <div><strong id="stat-companies">—</strong><span>companies represented</span></div>
+        <div><strong id="stat-domains">—</strong><span>career domains</span></div>
+        <p>Only real listings.<br><span>Every source is visible.</span></p>
+      </section>
+
+      <section class="discover-section page-section" id="discover">
+        <div class="section-heading">
+          <div><div class="eyebrow">OPPORTUNITIES, WITH CONTEXT</div><h2>Find work that<br><em>fits you.</em></h2></div>
+          <p>Not an endless list. A clearer starting point—ranked by skills, with every gap explained.</p>
+        </div>
+        <div class="discovery-controls">
+          <form class="discovery-search search-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4.5 4.5"/></svg>
+            <label class="sr-only" for="discovery-query">Search opportunities</label>
+            <input id="discovery-query" name="q" placeholder="Try “Python intern” or “data science”">
+            <button class="button button-dark" type="submit">Search</button>
+          </form>
+          <div class="filter-row" role="group" aria-label="Opportunity filters">
+            <label class="filter-select"><span class="sr-only">Career domain</span>
+              <select id="filter-category"><option value="">All domains</option><option>AI/ML</option><option>Data Science</option><option>Software Development</option><option>Web Development</option><option>App Development</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Electronics and IoT</option><option>Research</option><option>Other</option></select>
+            </label>
+            <label class="filter-select"><span class="sr-only">Work mode</span><select id="filter-mode"><option value="">Any work mode</option><option>Remote</option><option>Hybrid</option><option>Onsite</option></select></label>
+            <label class="filter-select"><span class="sr-only">Location</span><input id="filter-location" placeholder="City or state"></label>
+            <label class="filter-select"><span class="sr-only">Opportunity type</span><select id="filter-type"><option value="">Any opportunity</option><option>Internship</option><option>Apprenticeship</option><option>Research</option><option>Fresher job</option><option>Graduate opportunity</option></select></label>
+            <label class="filter-select"><span class="sr-only">Education requirement</span><select id="filter-education"><option value="">Any education</option><option>Diploma</option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>Undergraduate</option><option>Graduate</option></select></label>
+            <label class="filter-select"><span class="sr-only">Minimum monthly stipend in rupees</span><input id="filter-stipend" type="number" min="0" placeholder="Min stipend ₹"></label>
+            <label class="filter-select"><span class="sr-only">Maximum duration in months</span><input id="filter-duration" type="number" min="1" max="60" placeholder="Max months"></label>
+            <label class="filter-select"><span class="sr-only">Maximum experience requirement in months</span><input id="filter-experience" type="number" min="0" max="600" placeholder="Max experience mo."></label>
+            <label class="filter-select paid-filter"><input type="checkbox" id="filter-paid"><span>Paid only</span></label>
+          </div>
+        </div>
+        <div class="results-meta"><span id="results-count">Browse verified listings</span><button class="text-button" id="clear-filters">Clear filters <span aria-hidden="true">×</span></button></div>
+        <div class="opportunity-grid" id="opportunity-grid" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span><span>Finding opportunities…</span></div>
+        </div>
+        <div class="results-more"><span>Sources and verification dates are shown on every listing.</span><button class="button button-outline" id="load-more" hidden>Load more opportunities</button></div>
+      </section>
+
+      <section class="signal-section page-section" id="how-it-works">
+        <div class="signal-top"><div class="eyebrow">A BETTER WAY TO BEGIN</div><span class="mono-caption">NOT ANOTHER JOB BOARD</span></div>
+        <div class="signal-grid">
+          <div class="signal-lead"><h2>Clarity is a<br><em>career skill.</em></h2><p>Good guidance doesn’t ask you to be everything. It helps you see what you already bring—and where a small next step could take you.</p><button class="text-link" id="signal-start">Build your profile <span aria-hidden="true">↗</span></button></div>
+          <article class="signal-card">
+            <span class="card-number">01 / KNOW YOUR STARTING POINT</span><div class="signal-icon icon-lime">↗</div>
+            <h3>Your experience,<br>made visible.</h3><p>Add your skills and projects or upload a resume. Review every extracted detail before it shapes your profile.</p>
+            <div class="skill-sample"><span>Python</span><span class="skill-level">PROJECT USE</span><div class="skill-line"><i style="width:68%"></i></div></div>
+          </article>
+          <article class="signal-card">
+            <span class="card-number">02 / SEE WHY IT FITS</span><div class="signal-icon icon-lilac">◎</div>
+            <h3>Every score has<br>a reason.</h3><p>Skill readiness uses a published formula—not a black-box hiring prediction. See matches and gaps side by side.</p>
+            <div class="score-sample"><strong>72<span>%</span></strong><span>skill readiness<br><small>skills · experience · projects</small></span></div>
+          </article>
+          <article class="signal-card">
+            <span class="card-number">03 / MAKE YOUR NEXT MOVE</span><div class="signal-icon icon-peach">↗</div>
+            <h3>Turn the gap<br>into a plan.</h3><p>Build a practical 30-day learning roadmap using free documentation and small project milestones.</p>
+            <div class="week-sample"><span>WEEK 01</span><strong>Learn → make → reflect</strong><span class="week-check">✓</span></div>
+          </article>
+        </div>
+        <div class="method-note"><span class="method-star">✳</span><p><strong>Skills before pedigree.</strong> College names and demographics never enter the matching score. Readiness is guidance—not a promise of selection.</p></div>
+      </section>
+
+      <section class="closing-cta page-section">
+        <div class="cta-stamp">A small<br>step counts.</div><div><div class="eyebrow">YOUR NEXT CHAPTER, WITHOUT THE GUESSWORK</div><h2>Start with what<br><em>you’ve got.</em></h2></div>
+        <div class="cta-actions"><button class="button button-light" id="cta-start">Create your free profile <span aria-hidden="true">↗</span></button><button class="text-button cta-upload" id="cta-upload">Already have a resume? Upload it <span aria-hidden="true">↗</span></button></div>
+        <div class="cta-lines" aria-hidden="true">✳</div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="/" data-nav="home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>pathway<span class="brand-period">.</span></span></a><p>Make the next step make sense.</p><div class="footer-links"><a href="#how-it-works">How it works</a><a href="https://github.com/Khanhammad7891/ai-internship-finder" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a><span>Built for early-career talent in India</span></div><div class="footer-bottom"><span>© <span id="year"></span> Pathway. Opportunity should be explainable.</span><span>NO FICTION. JUST A CLEARER PATH.</span></div></footer>
+
+    <section class="app-screen" id="dashboard-screen" hidden aria-label="Student workspace">
+      <aside class="workspace-sidebar">
+        <div class="sidebar-label">YOUR WORKSPACE</div>
+        <button class="side-link active" data-panel="overview"><span>◫</span> Overview</button>
+        <button class="side-link" data-panel="matches"><span>◎</span> Your matches <b id="nav-match-count">0</b></button>
+        <button class="side-link" data-panel="saved"><span>⌑</span> Saved &amp; applied</button>
+        <button class="side-link" data-panel="roadmap"><span>↗</span> Learning plan</button>
+        <button class="side-link" data-panel="profile"><span>◌</span> Your profile</button>
+        <button class="side-link" data-panel="assistant"><span>✳</span> Career coach</button>
+        <div class="sidebar-admin" id="admin-nav" hidden><span>ADMIN</span><button class="side-link" data-panel="admin"><span>⌘</span> Manage listings</button></div>
+        <div class="sidebar-bottom"><div class="sidebar-profile"><span class="avatar" id="profile-avatar">P</span><span><strong id="sidebar-name">Your profile</strong><small id="sidebar-email">student</small></span></div><button class="side-link logout-link" id="logout-button">↗ &nbsp; Log out</button></div>
+      </aside>
+      <div class="workspace-main">
+        <div class="workspace-header"><div><span class="mono-caption">YOUR PATHWAY / <span id="panel-kicker">OVERVIEW</span></span><h1 id="workspace-title">A good place to begin.</h1></div><button class="button button-accent" id="workspace-upload">Upload resume <span aria-hidden="true">↑</span></button></div>
+        <section class="workspace-panel" data-workspace-panel="overview">
+          <div class="overview-grid">
+            <article class="welcome-panel"><div class="eyebrow">YOUR NEXT MOVE IS YOURS</div><h2 id="welcome-title">Make room<br>for your <em>potential.</em></h2><p>Complete your profile to see opportunities that connect to skills you already have.</p><button class="button button-dark" data-open-panel="profile">Complete your profile <span aria-hidden="true">↗</span></button><div class="welcome-orbit" aria-hidden="true">✳</div></article>
+            <article class="metric-panel"><span class="panel-caption">READINESS SNAPSHOT</span><div class="metric-empty"><div class="metric-ring"><span id="snapshot-score">—</span></div><p id="snapshot-copy">Matches take shape<br>as your profile does.</p></div><button class="text-link" data-open-panel="matches">See how matching works <span aria-hidden="true">↗</span></button></article>
+            <article class="progress-panel"><div class="panel-caption">PROFILE COMPLETION <strong id="completion-value">0%</strong></div><div class="completion-track"><i id="completion-bar"></i></div><p id="completion-copy">A few details make recommendations more useful.</p><button class="text-link" data-open-panel="profile">Add profile details <span aria-hidden="true">↗</span></button></article>
+            <article class="overview-list"><div class="list-heading"><div><span class="panel-caption">A GOOD PLACE TO START</span><h3>Freshly verified</h3></div><button class="text-link" data-open-panel="matches">View all ↗</button></div><div id="overview-opportunities" class="compact-list"><p class="soft-empty">Verified roles will appear here when available.</p></div></article>
+          </div>
+        </section>
+        <section class="workspace-panel" data-workspace-panel="matches" hidden><div class="workspace-intro"><p>Your skill readiness is calculated transparently. A score is not a probability of being hired.</p><span class="mono-caption">60% MINIMUM · INFLATED LISTINGS EXCLUDED</span></div><div id="match-results" class="opportunity-grid"></div></section>
+        <section class="workspace-panel" data-workspace-panel="saved" hidden><div class="workspace-intro"><p>Keep a simple record of applications and next steps.</p></div><div id="application-results" class="opportunity-grid"></div></section>
+        <section class="workspace-panel" data-workspace-panel="roadmap" hidden><div class="workspace-intro"><p>A lightweight plan based on skill gaps across your strongest current matches.</p></div><div id="roadmap-results" class="roadmap-list"></div></section>
+        <section class="workspace-panel" data-workspace-panel="profile" hidden>
+          <div class="profile-layout"><form id="profile-form" class="profile-form">
+            <label class="field-label">Name<input name="full_name" maxlength="120" placeholder="How should we address you?"></label>
+            <label class="field-label">Education <span class="field-help">One entry per line</span><textarea name="education" rows="3" placeholder="B.Tech Computer Science · 2027"></textarea></label>
+            <label class="field-label">Skills <span class="field-help">Add skills and confidence level, one per line</span><textarea name="skills" rows="4" placeholder="Python&#10;React · Intermediate&#10;Figma"></textarea></label>
+            <label class="field-label">Projects <span class="field-help">One project or meaningful experience per line</span><textarea name="projects" rows="4" placeholder="Built a campus events app with React and Firebase"></textarea></label>
+            <label class="field-label">Work experience <span class="field-help">Role, organization, and what you worked on; one entry per line</span><textarea name="experience_details" rows="3" placeholder="Web development volunteer · Student club · built event pages"></textarea></label>
+            <label class="field-label">Certifications <span class="field-help">Only include credentials you have actually earned</span><textarea name="certifications" rows="2" placeholder="Cloud Practitioner · Issuer · 2025"></textarea></label>
+            <label class="field-label">Career interests<input name="interests" placeholder="Web development, data science"></label>
+            <div class="form-columns"><label class="field-label">Preferred cities<input name="locations" placeholder="Bengaluru, Pune, Remote"></label><label class="field-label">Experience (months)<input name="experience_months" type="number" min="0" max="600" value="0"></label></div>
+            <fieldset class="mode-field"><legend>Work preference</legend><label><input type="checkbox" name="work_modes" value="Remote"> Remote</label><label><input type="checkbox" name="work_modes" value="Hybrid"> Hybrid</label><label><input type="checkbox" name="work_modes" value="Onsite"> Onsite</label></fieldset>
+            <button class="button button-dark" type="submit">Save profile <span aria-hidden="true">↗</span></button>
+            <button class="danger-button" id="delete-account" type="button">Delete my account and data</button>
+          </form><aside class="resume-drop" id="resume-drop"><div class="resume-mark">↑</div><h3>Your resume,<br>your call.</h3><p>Drop a PDF or DOCX here, or select a file. We extract text to your profile and never share it with employers.</p><label class="button button-outline" for="resume-input">Choose a file</label><input id="resume-input" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><div id="resume-analysis" class="resume-analysis" aria-live="polite"></div></aside></div>
+        </section>
+        <section class="workspace-panel" data-workspace-panel="assistant" hidden><div class="assistant-shell"><div class="assistant-heading"><span class="assistant-spark">✳</span><div><h2>A thoughtful place to ask.</h2><p>Career guidance grounded in your profile and verified listings.</p></div><span class="mode-badge" id="assistant-mode">GUIDED MODE</span></div><div id="chat-history" class="chat-history" aria-live="polite"></div><form id="assistant-form" class="assistant-form"><label class="sr-only" for="assistant-message">Ask the career coach</label><textarea id="assistant-message" rows="1" maxlength="4000" placeholder="Ask about your skills, a learning plan, or an internship…"></textarea><button class="send-button" aria-label="Send message" type="submit">↑</button></form><label class="ai-consent"><input id="external-ai-consent" type="checkbox"><span>Optional: send this chat and profile context—education, skills, projects, work history, certifications, interests and work preference (not your name, email, locations or resume file)—to the configured AI provider.</span></label><div class="assistant-disclaimer">Without consent, guided replies use only your saved profile and verified listing data on this server. Career guidance is informational; verify role details with the original source.</div></div></section>
+        <section class="workspace-panel" data-workspace-panel="admin" hidden><div class="admin-metrics" id="admin-metrics"></div><div class="admin-tools"><div><h2>Opportunity desk</h2><p>Listings start unpublished. Confirm their source before marking them verified and publishing.</p></div><button class="button button-dark" id="admin-add">Add a listing <span aria-hidden="true">+</span></button></div><div class="admin-import"><label for="csv-input" class="button button-outline">Import CSV</label><input type="file" id="csv-input" accept=".csv" hidden><a href="/static/opportunities-template.csv" download>Download CSV template ↗</a><span>Imports remain pending until verified.</span></div><div id="admin-listings" class="admin-list"></div><div class="admin-tools admin-users-heading"><div><h2>Student accounts</h2><p>Account access and registration activity.</p></div></div><div id="admin-users" class="admin-list"></div></section>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="auth-modal" hidden>
+      <section class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="dialog-close" data-close-modal aria-label="Close dialog">×</button><div class="eyebrow">A SPACE THAT STARTS WITH YOU</div><h2 id="auth-title">Find your<br><em>next step.</em></h2><p id="auth-description">Create a profile to save opportunities and get honest, skill-based matches.</p>
+        <div class="auth-switch"><button type="button" class="auth-tab active" data-auth-mode="register">Create account</button><button type="button" class="auth-tab" data-auth-mode="login">Log in</button></div>
+        <form id="auth-form"><label class="field-label">Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field-label">Password<input name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="At least 10 characters"></label><p class="form-error" id="auth-error" aria-live="polite"></p><button class="button button-dark submit-wide" type="submit" id="auth-submit">Create my account <span aria-hidden="true">↗</span></button></form><p class="fine-print">Your resume and profile stay yours. We never sell student data.</p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="opportunity-modal" hidden><section class="dialog opportunity-dialog" role="dialog" aria-modal="true" aria-labelledby="opportunity-dialog-title"><button class="dialog-close" data-close-modal aria-label="Close dialog">×</button><div class="eyebrow">SOURCE IT. REVIEW IT. THEN SHARE IT.</div><h2 id="opportunity-dialog-title">Add an opportunity</h2><p>Only publish roles you can trace to an official or authorized source.</p><form id="opportunity-form" class="listing-form"><label class="field-label">Role title<input name="title" required minlength="3" placeholder="Software engineering intern"></label><div class="form-columns"><label class="field-label">Company<input name="company" required placeholder="Organization name"></label><label class="field-label">Domain<select name="category"><option>Software Development</option><option>AI/ML</option><option>Data Science</option><option>Web Development</option><option>App Development</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Electronics and IoT</option><option>Research</option><option>Other</option></select></label></div><label class="field-label">Description<textarea name="description" required minlength="30" rows="4" placeholder="Describe the role and what the student will do"></textarea></label><label class="field-label">Required skills <span class="field-help">Separate with commas</span><input name="required_skills" placeholder="Python, Git, SQL"></label><div class="form-columns"><label class="field-label">Location / city<input name="location" value="India"></label><label class="field-label">State<input name="state" placeholder="State"></label></div><div class="form-columns"><label class="field-label">Work mode<select name="work_mode"><option>Remote</option><option>Hybrid</option><option>Onsite</option></select></label><label class="field-label">Opportunity type<select name="opportunity_type"><option>Internship</option><option>Apprenticeship</option><option>Research</option><option>Fresher job</option><option>Graduate opportunity</option></select></label></div><label class="field-label">Education requirement<input name="required_education" placeholder="Diploma or undergraduate in a related field"></label><div class="form-columns"><label class="field-label">Experience required (months)<input name="experience_months" type="number" min="0" max="600" value="0"></label><label class="field-label">Duration (months)<input name="duration_months" type="number" min="0" max="60" value="3"></label></div><div class="form-columns"><label class="field-label">Minimum stipend / month (₹)<input name="stipend_min" type="number" min="0" value="0"></label><label class="field-label">Maximum stipend / month (₹)<input name="stipend_max" type="number" min="0" value="0"></label></div><label class="mode-field"><input name="paid" type="checkbox"> Paid opportunity</label><label class="field-label">Application URL<input name="application_url" type="url" required placeholder="https://..."></label><div class="form-columns"><label class="field-label">Source name<input name="source_name" required placeholder="Official careers page"></label><label class="field-label">Source URL<input name="source_url" type="url" required placeholder="https://..."></label></div><label class="field-label">Application deadline<input name="deadline" type="date"></label><p class="form-error" id="listing-error" aria-live="polite"></p><button class="button button-dark submit-wide" type="submit">Save as pending <span aria-hidden="true">↗</span></button></form></section></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" id="live-announcement" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
