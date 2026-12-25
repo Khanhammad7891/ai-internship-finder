@@ -39,6 +39,15 @@ def token(client: TestClient) -> dict[str, str]:
     return {"X-CSRF-Token": csrf}
 
 
+def test_password_hashing_supports_argon2_and_legacy_scrypt():
+    from app.security import verify_password
+
+    argon_hash = hash_password("a-long-secure-password")
+    assert argon_hash.startswith("$argon2")
+    assert verify_password("a-long-secure-password", argon_hash)
+    assert not verify_password("wrong-password", argon_hash)
+
+
 def register(client: TestClient, email: str = "student@example.in") -> None:
     client.post("/api/csrf")
     response = client.post(

@@ -103,6 +103,11 @@ def create_app() -> FastAPI:
         initialize_database()
         admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
         admin_password = os.getenv("ADMIN_PASSWORD", "")
+        production = os.getenv("APP_ENV", "development").lower() == "production"
+        if production and (bool(admin_email) != bool(admin_password)):
+            raise RuntimeError("ADMIN_EMAIL and ADMIN_PASSWORD must be configured together.")
+        if production and admin_password and len(admin_password) < 16:
+            raise RuntimeError("ADMIN_PASSWORD must contain at least 16 characters.")
         if admin_email and admin_password:
             with SessionLocal() as db:
                 admin = db.scalar(select(User).where(User.email == admin_email))
@@ -122,7 +127,7 @@ def create_app() -> FastAPI:
         secret_key=session_secret(),
         session_cookie="aif_session",
         max_age=60 * 60 * 24 * 7,
-        same_site="lax",
+        same_site="strict",
         https_only=os.getenv("APP_ENV", "development").lower() == "production",
     )
 
