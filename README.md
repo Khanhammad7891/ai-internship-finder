@@ -1,6 +1,6 @@
-# Pathway — AI Internship Finder
+# AI Internship Finder
 
-An India-focused career discovery application for students and fresh graduates. Pathway makes the fit between a candidate's documented skills and an opportunity's stated requirements easier to understand—with visible evidence, an explainable readiness score, and practical next steps.
+An India-focused career discovery application for students and fresh graduates. AI Internship Finder makes the fit between a candidate's documented skills and an opportunity's stated requirements easier to understand—with visible evidence, an explainable readiness score, and practical next steps.
 
 **There are no seeded or sample job listings.** The discovery page stays empty until an administrator adds a real opportunity from an official or authorized source, verifies it, and publishes it.
 
@@ -100,12 +100,12 @@ Tests use an isolated in-memory SQLite database for API requests and do not add 
 Build the included single-container image and provide production environment variables through the deployment platform's secret/configuration manager:
 
 ```bash
-docker build -t pathway .
+docker build -t ai-internship-finder .
 docker run --rm -p 8000:8000 \
   -e SESSION_SECRET='set-a-long-random-secret' \
   -e ADMIN_EMAIL='admin@example.org' \
   -e ADMIN_PASSWORD='set-a-strong-password' \
-  -v pathway-data:/app/data pathway
+  -v ai-internship-finder-data:/app/data ai-internship-finder
 ```
 
 Keep `/app/data` on a persistent volume or configure a managed relational database and install its SQLAlchemy driver. Use HTTPS at the ingress, restrict administrator credentials, back up the database, and rotate the session secret deliberately (rotation signs out existing sessions). This app intentionally has no scraping integration: import only sources you are authorized to use and re-check deadlines and application links.
