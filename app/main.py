@@ -100,10 +100,12 @@ def score_for(profile: StudentProfile | None, item: Opportunity) -> dict[str, An
 def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        initialize_database()
+        app_env = os.getenv("APP_ENV", "development").lower()
+        if app_env in {"development", "test"}:
+            initialize_database()
         admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
         admin_password = os.getenv("ADMIN_PASSWORD", "")
-        production = os.getenv("APP_ENV", "development").lower() == "production"
+        production = app_env == "production"
         if production and (bool(admin_email) != bool(admin_password)):
             raise RuntimeError("ADMIN_EMAIL and ADMIN_PASSWORD must be configured together.")
         if production and admin_password and len(admin_password) < 16:

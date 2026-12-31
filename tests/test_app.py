@@ -2,6 +2,8 @@ import os
 import csv
 from io import BytesIO, StringIO
 
+import pytest
+
 os.environ["APP_ENV"] = "test"
 os.environ["DATABASE_URL"] = "sqlite:////tmp/ai-internship-finder-tests.db"
 
@@ -15,6 +17,25 @@ from app.database import Base, get_db
 from app.main import create_app
 from app.models import User
 from app.security import hash_password
+
+
+@pytest.mark.parametrize(
+    ("app_env", "creates_schema"),
+    [("development", True), ("test", True), ("production", False)],
+)
+def test_schema_creation_is_limited_to_development_and_test(monkeypatch, app_env, creates_schema):
+    initialized = []
+    monkeypatch.setenv("APP_ENV", app_env)
+    monkeypatch.setenv("SESSION_SECRET", "test-session-secret-that-is-long-enough")
+    monkeypatch.delenv("ADMIN_EMAIL", raising=False)
+    monkeypatch.delenv("ADMIN_PASSWORD", raising=False)
+    monkeypatch.setattr("app.main.initialize_database", lambda: initialized.append(True))
+
+    application = create_app()
+    with TestClient(application) as client:
+        assert client.get("/api/health").json() == {"status": "ok"}
+
+    assert initialized == ([True] if creates_schema else [])
 
 
 def build_test_app():
