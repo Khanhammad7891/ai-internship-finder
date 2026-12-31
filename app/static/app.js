@@ -359,7 +359,7 @@
         target.innerHTML = '<div class="chat-welcome"><span class="assistant-spark">✳</span><h3>Let’s make the next move clearer.</h3><p>Ask what to learn next, how your skills connect to a role, or how to make a project easier to understand.</p><div class="prompt-chips"><button>What skills should I focus on?</button><button>How can I improve my resume?</button><button>Help me find a realistic next step</button></div></div>';
         $$(".prompt-chips button", target).forEach((button) => button.addEventListener("click", () => { $("#assistant-message").value = button.textContent; $("#assistant-message").focus(); }));
       } else {
-        target.innerHTML = result.items.map((item) => `<div class="chat-message ${item.role === "assistant" ? "coach-message" : "student-message"}"><span>${item.role === "assistant" ? "PATHWAY COACH" : "YOU"}</span><p>${escapeHtml(item.content).replace(/\n/g, "<br>")}</p></div>`).join("");
+        target.innerHTML = result.items.map((item) => `<div class="chat-message ${item.role === "assistant" ? "coach-message" : "student-message"}"><span>${item.role === "assistant" ? "AI INTERNSHIP FINDER COACH" : "YOU"}</span><p>${escapeHtml(item.content).replace(/\n/g, "<br>")}</p></div>`).join("");
         target.scrollTop = target.scrollHeight;
       }
     } catch (error) {
@@ -579,16 +579,16 @@
     const history = $("#chat-history");
     const welcome = $(".chat-welcome", history);
     welcome?.remove();
-    history.insertAdjacentHTML("beforeend", `<div class="chat-message student-message"><span>YOU</span><p>${escapeHtml(message)}</p></div><div class="chat-message coach-message pending-message"><span>PATHWAY COACH</span><p><span class="loader"></span>Thinking…</p></div>`);
+    history.insertAdjacentHTML("beforeend", `<div class="chat-message student-message"><span>YOU</span><p>${escapeHtml(message)}</p></div><div class="chat-message coach-message pending-message"><span>AI INTERNSHIP FINDER COACH</span><p><span class="loader"></span>Thinking…</p></div>`);
     history.scrollTop = history.scrollHeight;
     try {
       const result = await api("/api/assistant", { method: "POST", body: JSON.stringify({ message, consent_external_ai: $("#external-ai-consent").checked }) });
       $(".pending-message", history)?.remove();
-      history.insertAdjacentHTML("beforeend", `<div class="chat-message coach-message"><span>PATHWAY COACH · ${result.mode === "llm" ? "AI" : "GUIDED"}</span><p>${escapeHtml(result.content).replace(/\n/g, "<br>")}</p></div>`);
+      history.insertAdjacentHTML("beforeend", `<div class="chat-message coach-message"><span>AI INTERNSHIP FINDER COACH · ${result.mode === "llm" ? "AI" : "GUIDED"}</span><p>${escapeHtml(result.content).replace(/\n/g, "<br>")}</p></div>`);
       $("#assistant-mode").textContent = result.mode === "llm" ? "AI COACH" : "GUIDED MODE";
     } catch (error) {
       $(".pending-message", history)?.remove();
-      history.insertAdjacentHTML("beforeend", `<div class="chat-message coach-message"><span>PATHWAY COACH</span><p>${escapeHtml(error.message)}</p></div>`);
+      history.insertAdjacentHTML("beforeend", `<div class="chat-message coach-message"><span>AI INTERNSHIP FINDER COACH</span><p>${escapeHtml(error.message)}</p></div>`);
     }
     history.scrollTop = history.scrollHeight;
   });
@@ -635,10 +635,10 @@
   $("#theme-toggle").addEventListener("click", () => {
     const dark = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("pathway-theme", dark ? "dark" : "light");
+    localStorage.setItem("ai-internship-finder-theme", dark ? "dark" : "light");
     $("#theme-toggle").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   });
-  const savedTheme = localStorage.getItem("pathway-theme");
+  const savedTheme = localStorage.getItem("ai-internship-finder-theme");
   if (savedTheme) document.documentElement.dataset.theme = savedTheme;
   $("#menu-toggle").addEventListener("click", (event) => {
     const expanded = event.currentTarget.getAttribute("aria-expanded") === "true";
@@ -676,7 +676,7 @@
         if (!error.message.includes("Sign in") && !error.message.includes("session")) console.warn(error);
       }
     } catch (error) {
-      $("#opportunity-grid").innerHTML = `<div class="empty-state"><h3>Pathway is taking a moment.</h3><p>${escapeHtml(error.message)}</p><button class="button button-outline" id="reload-app">Reload</button></div>`;
+      $("#opportunity-grid").innerHTML = `<div class="empty-state"><h3>AI Internship Finder is taking a moment.</h3><p>${escapeHtml(error.message)}</p><button class="button button-outline" id="reload-app">Reload</button></div>`;
       $("#reload-app").addEventListener("click", () => location.reload());
     }
   }

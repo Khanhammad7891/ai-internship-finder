@@ -4,17 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f4ee">
-    <meta name="description" content="Find internships that fit what you can do today, and see exactly how to grow toward what comes next.">
-    <title>Pathway — AI Internship Finder</title>
+    <meta name="application-name" content="AI Internship Finder">
+    <meta name="description" content="AI Internship Finder helps students discover realistic internships, understand skill matches and gaps, and plan practical next steps.">
+    <meta property="og:title" content="AI Internship Finder">
+    <meta property="og:description" content="Discover realistic internships, understand your skill matches and gaps, and plan practical next steps.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AI Internship Finder">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AI Internship Finder">
+    <meta name="twitter:description" content="Discover realistic internships, understand your skill matches and gaps, and plan practical next steps.">
+    <title>AI Internship Finder</title>
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/styles.css">
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
     <header class="topbar">
-      <a class="brand" href="/" data-nav="home" aria-label="Pathway home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>pathway<span class="brand-period">.</span></span>
+      <a class="brand" href="/" data-nav="home" aria-label="AI Internship Finder home">
+        <img class="brand-logo" src="/static/ai-internship-finder-logo.svg" alt="">
+        <span class="brand-name">AI Internship Finder</span>
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="#discover" data-nav="discover">Discover</a>
@@ -26,7 +34,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.4 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
         </button>
         <button class="button button-quiet" id="login-button">Log in</button>
-        <button class="button button-dark" id="signup-button">Get started <span aria-hidden="true">↗</span></button>
+        <button class="button button-dark" id="signup-button" aria-label="Get started"><span class="button-label">Get started</span> <span aria-hidden="true">↗</span></button>
         <button class="icon-button menu-button" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -140,7 +148,22 @@
       </section>
     </main>
 
-    <footer class="footer"><a class="brand" href="/" data-nav="home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>pathway<span class="brand-period">.</span></span></a><p>Make the next step make sense.</p><div class="footer-links"><a href="#how-it-works">How it works</a><a href="https://github.com/Khanhammad7891/ai-internship-finder" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a><span>Built for early-career talent in India</span></div><div class="footer-bottom"><span>© <span id="year"></span> Pathway. Opportunity should be explainable.</span><span>NO FICTION. JUST A CLEARER PATH.</span></div></footer>
+    <footer class="footer">
+      <a class="brand" href="/" data-nav="home" aria-label="AI Internship Finder home">
+        <img class="brand-logo" src="/static/ai-internship-finder-logo.svg" alt="">
+        <span class="brand-name">AI Internship Finder</span>
+      </a>
+      <p>Make the next step make sense.</p>
+      <div class="footer-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="https://github.com/Khanhammad7891/ai-internship-finder" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a>
+        <span>Built for early-career talent in India</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> AI Internship Finder. Opportunity should be explainable.</span>
+        <span>NO FICTION. JUST A CLEARER PATH.</span>
+      </div>
+    </footer>
 
     <section class="app-screen" id="dashboard-screen" hidden aria-label="Student workspace">
       <aside class="workspace-sidebar">
@@ -155,7 +178,7 @@
         <div class="sidebar-bottom"><div class="sidebar-profile"><span class="avatar" id="profile-avatar">P</span><span><strong id="sidebar-name">Your profile</strong><small id="sidebar-email">student</small></span></div><button class="side-link logout-link" id="logout-button">↗ &nbsp; Log out</button></div>
       </aside>
       <div class="workspace-main">
-        <div class="workspace-header"><div><span class="mono-caption">YOUR PATHWAY / <span id="panel-kicker">OVERVIEW</span></span><h1 id="workspace-title">A good place to begin.</h1></div><button class="button button-accent" id="workspace-upload">Upload resume <span aria-hidden="true">↑</span></button></div>
+        <div class="workspace-header"><div><span class="mono-caption">AI INTERNSHIP FINDER / <span id="panel-kicker">OVERVIEW</span></span><h1 id="workspace-title">A good place to begin.</h1></div><button class="button button-accent" id="workspace-upload">Upload resume <span aria-hidden="true">↑</span></button></div>
         <section class="workspace-panel" data-workspace-panel="overview">
           <div class="overview-grid">
             <article class="welcome-panel"><div class="eyebrow">YOUR NEXT MOVE IS YOURS</div><h2 id="welcome-title">Make room<br>for your <em>potential.</em></h2><p>Complete your profile to see opportunities that connect to skills you already have.</p><button class="button button-dark" data-open-panel="profile">Complete your profile <span aria-hidden="true">↗</span></button><div class="welcome-orbit" aria-hidden="true">✳</div></article>
