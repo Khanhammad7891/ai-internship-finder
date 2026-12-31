@@ -1,4 +1,4 @@
-# Pathway — AI Internship Finder
+# Internhouse — AI Internship Finder
 
 An India-focused career discovery application for students and fresh graduates. Pathway makes the fit between a candidate's documented skills and an opportunity's stated requirements easier to understand—with visible evidence, an explainable readiness score, and practical next steps.
 
